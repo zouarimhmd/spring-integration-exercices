@@ -1,0 +1,5 @@
+/app/src/main/java/com/example/springintegrationdemo/SpringIntegrationDemoApplication.java
+/app/src/main/java/com/example/springintegrationdemo/TimeoutAggregatorGateway.java
+/app/src/main/java/com/example/springintegrationdemo/Flow1Config.java
+/app/src/main/java/com/example/springintegrationdemo/WordAggregatorGateway.java
+/app/src/main/java/com/example/springintegrationdemo/Sentence.java

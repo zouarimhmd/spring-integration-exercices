@@ -1,0 +1,31 @@
+package com.example.springintegrationdemo;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.integration.dsl.IntegrationFlow;
+import org.springframework.integration.store.MessageGroupStore;
+import org.springframework.integration.store.SimpleMessageStore;
+
+@Configuration
+public class Flow3Config {
+
+    @Bean
+    public MessageGroupStore messageGroupStore() {
+        return new SimpleMessageStore();
+    }
+
+    @Bean
+    public IntegrationFlow flow3(MessageGroupStore messageGroupStore) {
+        return IntegrationFlow.from("flow3.input")
+                .aggregate(a -> a
+                        .messageStore(messageGroupStore)
+                        .groupTimeout(10000) // 10 seconds
+                        .releaseStrategy(g -> g.size() >= 2)
+                        .sendPartialResultOnExpiry(true))
+                .handle((payload, headers) -> {
+                    System.out.println("Aggregated with timeout: " + payload);
+                    return null;
+                })
+                .get();
+    }
+}

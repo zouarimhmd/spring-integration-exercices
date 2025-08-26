@@ -1,0 +1,23 @@
+package com.example.springintegrationdemo;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.integration.dsl.IntegrationFlow;
+
+import java.util.Collection;
+
+@Configuration
+public class Flow2Config {
+
+    @Bean
+    public IntegrationFlow flow2() {
+        return IntegrationFlow.from("flow2.input")
+                .split()
+                .aggregate(a -> a.releaseStrategy(g -> g.size() == 3))
+                .handle((payload, headers) -> {
+                    System.out.println("Aggregated words: " + payload);
+                    return payload;
+                })
+                .get();
+    }
+}
